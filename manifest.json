@@ -1,0 +1,35 @@
+{
+  "name": "Lozix AI — Assistant v2.13",
+  "short_name": "Lozix AI v2.13",
+  "description": "Lozix AI Assistant versi 2.13 — coding, creation, research, Canvas, camera, and Live Mode voice chat.",
+  "start_url": "./index.html?build=2.13-r4",
+  "display": "standalone",
+  "background_color": "#faf9fc",
+  "theme_color": "#faf9fc",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./icon-192.png?build=2.13-r4",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png?build=2.13-r4",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon.svg?build=2.13-r4",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "id": "./",
+  "scope": "./",
+  "version": "2.13",
+  "version_name": "2.13",
+  "build_revision": "2.13-r4"
+}

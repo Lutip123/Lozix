@@ -1,0 +1,58 @@
+LOZIX AI ANDROID APK - BUILD TANPA ANDROID STUDIO
+Versi aplikasi: 2.13-r4
+
+INI PROYEK APK ANDROID NATIVE, BUKAN PWA / TWA.
+Aplikasi dibuka sebagai jendela aplikasi Android sendiri menggunakan Android WebView
+tertanam. Aplikasi utama TIDAK membuka tab Chrome atau Brave. Android tetap memakai
+komponen WebView sistem sebagai mesin render; itu bukan aplikasi browser yang dibuka.
+Navigasi tautan eksternal diblokir di dalam aplikasi agar tidak meluncurkan Chrome/Brave. Permintaan API HTTPS oleh aplikasi tetap berjalan.
+
+CARA PALING MUDAH (TIDAK PERLU ANDROID STUDIO DI LAPTOP):
+
+1. Buka https://github.com dan masuk/buat akun.
+2. Buat repository baru bernama lozix-ai-android. Pilih PRIVATE agar source proyek
+   tidak dipublikasikan. Jangan tambahkan README otomatis.
+3. Buka repository itu > Add file > Upload files. Ekstrak ZIP ini, lalu unggah seluruh
+   ISI folder hasil ekstrak, termasuk folder tersembunyi .github. Commit ke branch main.
+4. Buka tab Actions > pilih "Build Lozix AI Android APK" > Run workflow.
+   Jika workflow otomatis berjalan setelah commit, buka proses yang paling baru.
+5. Setelah status workflow selesai dengan tanda hijau, buka halaman proses tersebut,
+   cari bagian Artifacts, lalu unduh "Lozix-AI-Android-2.13-r4-debug-APK".
+6. Ekstrak ZIP artifact. Di dalamnya ada:
+   Lozix-AI-Android-2.13-r4-debug.apk
+7. Kirim APK itu ke HP Android keluarga. Buka file APK dan izinkan instalasi untuk
+   aplikasi sumber yang dipakai (misalnya Files atau browser pengunduh), bila Android
+   memintanya. Setelah terpasang, buka ikon Lozix AI dari launcher HP.
+
+TIDAK PERLU dipasang di laptop:
+- Android Studio
+- Android SDK
+- Gradle
+- JDK
+Build dilakukan di runner cloud GitHub Actions. Laptop hanya perlu browser dan koneksi
+internet. GitHub Actions menyediakan lingkungan JDK/Gradle/Android SDK untuk job build.
+
+PENTING:
+- File yang diunduh dari Actions adalah APK DEBUG untuk uji coba/sideload keluarga,
+  bukan paket rilis Play Store.
+- Jangan memasukkan Gemini API Key ke source, workflow, atau repository. Setiap perangkat
+  mengatur API Key sendiri di dalam aplikasi.
+- Build APK belum dijalankan dari sini. APK baru tersedia setelah kamu menjalankan workflow
+  GitHub Actions dengan langkah di atas. Jangan menganggap ZIP proyek ini sebagai APK.
+- Untuk update APK nanti, gunakan build dari repo yang sama dan pertahankan signing key
+  untuk rilis keluarga jangka panjang; debug signing pada runner dapat berubah antar-build.
+- Minimum Android 8.0 (API 26). Kamera/mikrofon meminta izin Android saat dipakai.
+- SpeechRecognition bergantung pada kemampuan WebView/layanan suara Android. Jika tidak
+  tersedia, Live Mode tetap menerima input teks; fallback rekaman MediaRecorder untuk
+  transkripsi memerlukan Gemini API Key dan internet.
+
+PRIVASI / KEAMANAN SINGKAT:
+- Tidak ada kode untuk membuka Chrome/Brave; navigasi luar diblokir dari dalam aplikasi.
+- Tidak ada download lalu menjalankan skrip remote dari dalam aplikasi.
+- WebView hanya mengizinkan origin aset aplikasi untuk permintaan izin kamera/mikrofon.
+- File HTML lokal dimuat lewat WebViewAssetLoader (HTTPS-like origin), file:// access
+  dimatikan, mixed content diblokir, dan cleartext HTTP dimatikan.
+- Panggilan HTTPS ke Gemini terjadi hanya bila pengguna memakai fitur AI cloud.
+- Repository disarankan PRIVATE. Jangan mengunggah API Key, file keystore, atau data pribadi.
+
+Jika workflow gagal, buka proses Actions yang merah dan unduh/copy bagian Build APK log.

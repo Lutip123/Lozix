@@ -1,0 +1,15 @@
+AUDIT PAKET ANDROID NATIVE
+
+- MainActivity.java memakai Android Activity + android.webkit.WebView.
+- UI dibuka dari https://appassets.androidplatform.net/assets/index.html?desktop=1&platform=android
+  melalui androidx.webkit.WebViewAssetLoader, bukan browser intent.
+- Manifest mempunyai launcher MAIN/LAUNCHER, app label dan ikon Lozix sendiri.
+- Izin RECORD_AUDIO/CAMERA diminta ketika WebView meminta akses; hanya origin appassets.androidplatform.net diizinkan.
+- setAllowFileAccess(false), allowFileAccessFromFileURLs(false), allowUniversalAccessFromFileURLs(false),
+  MIXED_CONTENT_NEVER_ALLOW, usesCleartextTraffic=false, Safe Browsing aktif.
+- Navigasi eksternal diblokir agar aplikasi tidak pernah meluncurkan browser dari UI utama; fetch HTTPS untuk Gemini tetap diizinkan.
+- API Key tidak di-hardcode; gunakan setting lokal di tiap perangkat.
+- Target SDK 34 dipilih untuk menghindari edge-to-edge paksa yang dapat menimpa UI sebelum
+  penanganan WindowInsets khusus dibuat. Compile SDK 36.
+- APK belum di-compile/diuji pada perangkat fisik di lingkungan ini. Build remote harus berhasil
+  terlebih dahulu, kemudian tes mic/TTS/kamera di HP nyata.

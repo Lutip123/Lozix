@@ -1,0 +1,20 @@
+{
+  "name": "Lozix AI",
+  "version": "2.13",
+  "build_revision": "2.13-r4",
+  "model_controls_location": "chat-composer",
+  "work_modes": [
+    "auto",
+    "chat",
+    "coding",
+    "canvasing",
+    "creative",
+    "research"
+  ],
+  "voice_mode": "Web Speech API + browser speech synthesis; MediaRecorder/Gemini transcription fallback; 450ms echo guard",
+  "windows_shortcut_icon": "icon.ico (transparent, regenerated multi-resolution)",
+  "description": "Lozix AI 2.13 build r4: refreshed white/violet UI, Web Speech dictation, Live Mode echo lock/cooldown.",
+  "desktop_wrapper": "pywebview 6.2.1 + Microsoft Edge WebView2",
+  "desktop_build": "2.13-r4-standalone",
+  "desktop_server": "127.0.0.1 only; ephemeral port; static asset allow-list"
+}

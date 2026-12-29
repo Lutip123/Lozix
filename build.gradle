@@ -1,0 +1,44 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.lozix.ai'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.lozix.ai'
+        minSdk 26
+        // Private APK distribution; avoid forced edge-to-edge layout on Android 15+.
+        // Can be raised later with explicit WindowInsets handling before Play Store release.
+        targetSdk 34
+        versionCode 21304
+        versionName '2.13-r4'
+    }
+
+    buildTypes {
+        debug {
+            versionNameSuffix '-debug'
+        }
+        release {
+            minifyEnabled false
+            shrinkResources false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    packaging {
+        resources {
+            excludes += ['/META-INF/{AL2.0,LGPL2.1}']
+        }
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+}
